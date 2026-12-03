@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-theme-color — Palette and Accent Colour Engine for SigmaOS Omarchy & Mint Personas.
+//! SigmaOS-theme-color — Palette and Accent Colour Engine for SigmaOS SigmaOS & Mint Personas.
 //!
 //! Provides color parsing (hex/RGB), palette harmonization, WCAG contrast checking,
 //! and stylesheet/compositor color generation for Wayland desktop themes.
@@ -116,7 +116,7 @@ pub struct Palette {
 }
 
 impl Palette {
-    /// Catppuccin Mocha preset (Omarchy default).
+    /// Catppuccin Mocha preset (SigmaOS default).
     pub fn catppuccin_mocha() -> Self {
         Self {
             name: "Catppuccin Mocha".to_string(),
