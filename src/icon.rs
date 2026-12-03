@@ -68,7 +68,8 @@ impl IconTheme {
     }
 
     pub fn find_icon(&self, name: &str, size: IconSize) -> Option<&Icon> {
-        self.icons.iter()
+        self.icons
+            .iter()
             .find(|icon| icon.name == name && icon.sizes.contains(&size))
     }
 

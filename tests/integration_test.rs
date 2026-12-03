@@ -1,5 +1,5 @@
 // Integration test for SigmaOS-theme-color
-use sigmaos_theme_color::{Palette, Component};
+use sigmaos_theme_color::{Component, Palette};
 
 #[test]
 fn test_palette_integration() {
@@ -19,7 +19,11 @@ fn test_palette_integration() {
 fn test_color_contrast_accessible() {
     let mocha = Palette::catppuccin_mocha();
     let contrast = mocha.background.contrast_ratio(&mocha.foreground);
-    assert!(contrast >= 4.5, "Text on background must meet WCAG AA contrast (got {})", contrast);
+    assert!(
+        contrast >= 4.5,
+        "Text on background must meet WCAG AA contrast (got {})",
+        contrast
+    );
 }
 
 #[test]

@@ -6,8 +6,8 @@
 
 #![forbid(unsafe_code)]
 
-use std::fmt;
 use std::collections::BTreeMap;
+use std::fmt;
 
 /// Errors for color operations.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -226,25 +226,43 @@ pub struct AssetRegistry {
 }
 
 impl AssetRegistry {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
-    pub fn register(&mut self, name: impl Into<String>, path: impl Into<String>) -> Result<(), AssetError> {
+    pub fn register(
+        &mut self,
+        name: impl Into<String>,
+        path: impl Into<String>,
+    ) -> Result<(), AssetError> {
         let name = name.into();
         let path = path.into();
-        if name.trim().is_empty() { return Err(AssetError::EmptyName); }
-        if path.trim().is_empty() { return Err(AssetError::EmptyPath(name)); }
-        if self.assets.contains_key(&name) { return Err(AssetError::Duplicate(name)); }
+        if name.trim().is_empty() {
+            return Err(AssetError::EmptyName);
+        }
+        if path.trim().is_empty() {
+            return Err(AssetError::EmptyPath(name));
+        }
+        if self.assets.contains_key(&name) {
+            return Err(AssetError::Duplicate(name));
+        }
         self.assets.insert(name, path);
         Ok(())
     }
 
     pub fn resolve(&self, name: &str) -> Result<&str, AssetError> {
-        self.assets.get(name).map(String::as_str)
+        self.assets
+            .get(name)
+            .map(String::as_str)
             .ok_or_else(|| AssetError::NotFound(name.to_string()))
     }
 
-    pub fn len(&self) -> usize { self.assets.len() }
-    pub fn is_empty(&self) -> bool { self.assets.is_empty() }
+    pub fn len(&self) -> usize {
+        self.assets.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.assets.is_empty()
+    }
 }
 
 /// Backwards-compatible component handle.
@@ -255,7 +273,9 @@ pub struct Component {
 
 impl Component {
     pub fn new() -> Self {
-        Self { name: "SigmaOS Theme Color Engine" }
+        Self {
+            name: "SigmaOS Theme Color Engine",
+        }
     }
 
     pub fn name(&self) -> &'static str {
@@ -302,3 +322,6 @@ mod tests {
         assert_eq!(r.resolve("wallpaper").unwrap(), "/usr/share/wall.png");
     }
 }
+
+pub mod icon;
+pub mod palette;

@@ -1,9 +1,9 @@
 #![allow(dead_code)]
-mod palette;
 mod icon;
+mod palette;
 
+use icon::{Icon, IconTheme};
 use palette::ColorPalette;
-use icon::{IconTheme, Icon};
 use std::path::PathBuf;
 
 fn main() {
