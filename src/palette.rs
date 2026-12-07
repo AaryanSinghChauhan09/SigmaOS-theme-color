@@ -21,11 +21,11 @@ impl Color {
         Color::new(r, g, b, 255)
     }
 
-    pub fn to_hex(&self) -> String {
+    pub fn to_hex(self) -> String {
         format!("#{:02X}{:02X}{:02X}", self.r, self.g, self.b)
     }
 
-    pub fn to_rgba(&self) -> String {
+    pub fn to_rgba(self) -> String {
         format!("rgba({}, {}, {}, {})", self.r, self.g, self.b, self.a)
     }
 
