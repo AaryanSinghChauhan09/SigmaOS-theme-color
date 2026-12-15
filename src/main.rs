@@ -11,11 +11,17 @@
 use sigmaos_theme_color::{Palette, RgbColor};
 use std::env;
 
+const USAGE: &str =
+    "usage: sigmaos-theme-color --list | <preset> [--css|--hyprland] | --contrast <#hex> <#hex>";
+
 fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-theme-color --list | <preset> [--css|--hyprland] | --contrast <#hex> <#hex>"
-    );
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn preset_named(name: &str) -> Option<Palette> {
@@ -51,7 +57,7 @@ fn main() {
             });
             println!("{:.2}:1", a.contrast_ratio(&b));
         }
-        "-h" | "--help" => usage(),
+        "-h" | "--help" => help(),
         name => {
             let Some(palette) = preset_named(name) else {
                 eprintln!("sigmaos-theme-color: unknown preset '{name}' (try --list)");
