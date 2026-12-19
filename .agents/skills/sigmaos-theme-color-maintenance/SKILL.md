@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-color-maintenance
-description: Maintain SigmaOS-theme-color (system): Palette / accent colour engine
+description: "Maintain SigmaOS-theme-color (system): Palette / accent colour engine"
 ---
 
 # SigmaOS-theme-color Maintenance & Parity Skill
