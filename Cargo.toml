@@ -3,7 +3,7 @@ name = "sigmaos_theme_color"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS theme-color component SigmaOS-native component"
+description = "Palette / accent colour engine"
 
 [lib]
 name = "sigmaos_theme_color"
