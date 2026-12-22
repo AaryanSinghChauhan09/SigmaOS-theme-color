@@ -4,7 +4,7 @@ Palette / accent colour engine
 
 ## Component contract
 
-- **Provides:** palette-engine, accent-color-harmonizer
+- **Provides:** `palette-engine`, `accent-color-harmonizer`
 - **Maturity:** Implemented
 - **Language:** rust
 
