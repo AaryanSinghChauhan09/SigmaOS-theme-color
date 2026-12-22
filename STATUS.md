@@ -18,7 +18,7 @@
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
-- **Provides:** `palette-engine`, `accent-color-harmonizer`
+- **Provides:** palette-engine, accent-color-harmonizer
 - **Consolidation / Suite Status:** Consolidated into suite `theming` (`SigmaOS-theming-native`)
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present (WARNING: contains unreplaced `$comp` placeholder)
