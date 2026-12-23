@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-theme-color"
 description = "Palette / accent colour engine"
+license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 5
 stability = "beta"
